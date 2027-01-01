@@ -238,3 +238,44 @@
     rotate: 360deg;
   }
 }
+
+/* ---------- 6. Login page ---------- */
+
+@layer components {
+  .demo-btn {
+    @apply border-line bg-surface hover:border-line-strong hover:bg-subtle cursor-pointer rounded-xl border px-3 py-2.5 text-left font-medium transition duration-200 active:scale-[0.97];
+  }
+
+  .demo-btn span {
+    @apply text-muted block text-xs font-normal;
+  }
+
+  /* The product wall: three tilted columns on a dark panel. */
+  .wall {
+    @apply relative m-3 hidden overflow-hidden rounded-3xl bg-[#141a12] lg:block;
+  }
+
+  .wall-columns {
+    @apply absolute -inset-x-16 -top-24 grid -rotate-6 grid-cols-3 items-start gap-4;
+  }
+
+  .wall-column {
+    @apply grid gap-4;
+  }
+
+  .wall-column:nth-child(2) {
+    @apply -mt-24;
+  }
+
+  .wall-column img {
+    @apply aspect-square w-full rounded-3xl bg-[#e6eae1] object-contain p-[14%];
+  }
+
+  .wall-column img:nth-child(4n + 2) {
+    @apply bg-brand;
+  }
+
+  .wall-caption {
+    @apply absolute inset-x-0 bottom-0 bg-linear-to-t from-[#141a12] via-[#141a12]/85 to-transparent p-10 pt-40 text-3xl font-semibold tracking-tight text-balance text-white;
+  }
+}

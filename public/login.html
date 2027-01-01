@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Log in · Team Store</title>
+    <meta name="description" content="Log in to the Team Store product dashboard." />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/output.css" />
+    <script type="module" src="js/pages/login.js"></script>
+  </head>
+
+  <body class="grid min-h-dvh lg:grid-cols-2">
+    <div class="flex flex-col px-5 py-6 sm:px-10">
+      <header class="flex items-center justify-between">
+        <span class="logo">
+          <img src="assets/favicon.svg" alt="" width="32" height="32" />
+          Team Store
+        </span>
+      </header>
+
+      <main class="m-auto w-full max-w-sm py-10">
+        <h1 class="text-3xl font-semibold tracking-tight">Welcome back</h1>
+        <p class="text-muted mt-2 text-base">Log in to manage the team store.</p>
+
+        <!-- Wrong password, no internet, session ended... -->
+        <p id="login-message" class="alert alert-bad mt-6" role="alert" hidden></p>
+
+        <form id="login-form" class="mt-6 space-y-5" novalidate>
+          <div>
+            <label for="username" class="label">Username</label>
+            <input
+              id="username"
+              name="username"
+              class="input"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
+              required
+              pattern=".*\S.*"
+              data-error="Enter your username."
+              aria-describedby="username-error"
+            />
+            <p id="username-error" class="field-error"></p>
+          </div>
+
+          <div>
+            <label for="password" class="label">Password</label>
+            <div class="relative">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                class="input pr-12"
+                autocomplete="current-password"
+                required
+                minlength="4"
+                data-error="Enter your password (at least 4 characters)."
+                aria-describedby="password-error"
+              />
+              <button
+                id="toggle-password"
+                type="button"
+                class="icon-btn absolute top-0.5 right-0.5"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#eye"></use></svg>
+              </button>
+            </div>
+            <p id="password-error" class="field-error"></p>
+          </div>
+
+          <button id="login-button" type="submit" class="btn btn-primary w-full">Log in</button>
+        </form>
+
+        <section class="border-line mt-8 border-t pt-6" aria-labelledby="demo-title">
+          <h2 id="demo-title" class="font-medium">Demo accounts</h2>
+          <p class="text-muted mt-0.5">Pick a role to fill in the form.</p>
+
+          <div id="demo-accounts" class="mt-3 grid grid-cols-3 gap-2">
+            <button type="button" class="demo-btn" data-username="emilys" data-password="emilyspass">
+              Admin <span>emilys</span>
+            </button>
+            <button type="button" class="demo-btn" data-username="oliviaw" data-password="oliviawpass">
+              Moderator <span>oliviaw</span>
+            </button>
+            <button type="button" class="demo-btn" data-username="averyp" data-password="averyppass">
+              User <span>averyp</span>
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Decoration only, so screen readers skip it. Hidden on phones and tablets. -->
+    <aside class="wall" aria-hidden="true">
+      <div class="wall-columns">
+        <div class="wall-column">
+          <img src="https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/thumbnail.webp" alt="" />
+          <img src="https://cdn.dummyjson.com/product-images/sports-accessories/tennis-ball/thumbnail.webp" alt="" />
+          <img src="https://cdn.dummyjson.com/product-images/womens-bags/prada-women-bag/thumbnail.webp" alt="" />
+          <img src="https://cdn.dummyjson.com/product-images/mens-watches/brown-leather-belt-watch/thumbnail.webp" alt="" />
+        </div>
+        <div class="wall-column">
+          <img src="https://cdn.dummyjson.com/product-images/mobile-accessories/apple-airpods-max-silver/thumbnail.webp" alt="" />
+          <img src="https://cdn.dummyjson.com/product-images/furniture/knoll-saarinen-executive-conference-chair/thumbnail.webp" alt="" />
+          <img src="https://cdn.dummyjson.com/product-images/mens-shoes/puma-future-rider-trainers/thumbnail.webp" alt="" />
+          <img src="https://cdn.dummyjson.com/product-images/sports-accessories/basketball/thumbnail.webp" alt="" />
+        </div>
+        <div class="wall-column">
+          <img src="https://cdn.dummyjson.com/product-images/fragrances/gucci-bloom-eau-de/thumbnail.webp" alt="" />
+          <img src="https://cdn.dummyjson.com/product-images/sunglasses/green-and-black-glasses/thumbnail.webp" alt="" />
+          <img src="https://cdn.dummyjson.com/product-images/tops/blue-frock/thumbnail.webp" alt="" />
+          <img src="https://cdn.dummyjson.com/product-images/sports-accessories/volleyball/thumbnail.webp" alt="" />
+        </div>
+      </div>
+
+      <p class="wall-caption">Every product, price and stock level in one place.</p>
+    </aside>
+  </body>
+</html>
