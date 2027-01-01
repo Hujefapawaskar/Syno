@@ -27,6 +27,29 @@ export function recheckWhileTyping(form) {
   });
 }
 
+export function clearErrors(form) {
+  form.querySelectorAll('[data-error]').forEach((field) => {
+    field.removeAttribute('aria-invalid');
+    document.getElementById(`${field.id}-error`).textContent = '';
+  });
+}
+
+// The field names in the HTML are the same as the names in the API,
+// so a new input with a name is filled and saved without extra code.
+export function fillForm(form, data) {
+  for (const field of form.elements) {
+    if (field.name) field.value = data[field.name] ?? '';
+  }
+}
+
+export function readForm(form) {
+  const values = {};
+  for (const field of form.elements) {
+    if (field.name) values[field.name] = field.type === 'number' ? field.valueAsNumber : field.value.trim();
+  }
+  return values;
+}
+
 // Disables a button and shows its spinner while we wait for the API.
 export function setLoading(button, isLoading) {
   button.disabled = isLoading;

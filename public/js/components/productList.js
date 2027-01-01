@@ -23,6 +23,7 @@ export function productRow(product) {
       <td class="text-right font-medium tabular-nums">${formatPrice(product.price)}</td>
       <td>${stockBadge(product.stock)}</td>
       <td class="hidden xl:table-cell">${rating(product.rating)}</td>
+      <td><div class="flex justify-end">${actionButtons(product)}</div></td>
     </tr>`;
 }
 
@@ -32,6 +33,7 @@ export function productCard(product) {
     <li data-id="${product.id}">
       <article class="product-card card">
         ${productImage(product, 'aspect-4/3 w-full rounded-xl p-4')}
+        <div class="card-actions">${actionButtons(product)}</div>
         <div class="p-2 pt-3">
           <p class="text-muted truncate text-xs">${escapeHtml(formatCategory(product.category))}</p>
           <h2 class="mt-0.5 truncate font-medium">${escapeHtml(product.title)}</h2>
@@ -43,6 +45,15 @@ export function productCard(product) {
         </div>
       </article>
     </li>`;
+}
+
+// One click listener in views/products.js handles these, using data-action.
+function actionButtons(product) {
+  const title = escapeHtml(product.title);
+  return `
+    <button type="button" class="icon-btn" data-action="edit" aria-label="Edit ${title}" title="Edit">
+      ${icon('edit')}
+    </button>`;
 }
 
 // The title is always next to the picture, so the picture needs no alt text.
@@ -73,7 +84,7 @@ export const skeletonRow = `
         <div class="skeleton h-4 w-2/5"></div>
       </div>
     </td>
-    <td colspan="5"><div class="skeleton h-4 w-80"></div></td>
+    <td colspan="5"><div class="skeleton h-4 w-72"></div></td>
   </tr>`;
 
 export const skeletonCard = `

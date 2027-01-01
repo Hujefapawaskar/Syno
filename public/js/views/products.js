@@ -1,12 +1,15 @@
 import { showMessage } from '../components/message.js';
 import { renderPagination } from '../components/pagination.js';
+import { openProductForm } from '../components/productForm.js';
 import { productCard, productRow, skeletonCard, skeletonRow } from '../components/productList.js';
+import { showToast } from '../components/toast.js';
 import { PAGE_SIZE, SEARCH_DELAY } from '../config.js';
-import { getCategories, getProducts } from '../services/products.js';
+import { addProduct, getCategories, getProducts, updateProduct } from '../services/products.js';
 import { debounce } from '../utils/debounce.js';
 import { formatCategory } from '../utils/format.js';
 import { escapeHtml } from '../utils/html.js';
 
+const addButton = document.querySelector('#add-product');
 const filters = document.querySelector('#product-filters');
 const layoutButtons = document.querySelector('#layout-buttons');
 const list = document.querySelector('#product-list');
@@ -45,6 +48,9 @@ export function openProducts() {
     if (button) setLayout(button.value);
   });
 
+  addButton.addEventListener('click', openAddForm);
+  list.addEventListener('click', handleProductClick);
+
   setLayout(localStorage.getItem('layout') ?? 'table');
   loadCategories();
   loadProducts();
@@ -70,7 +76,10 @@ async function loadCategories() {
   const options = categories.map(
     (slug) => `<option value="${escapeHtml(slug)}">${escapeHtml(formatCategory(slug))}</option>`,
   );
-  filters.category.insertAdjacentHTML('beforeend', options.join(''));
+  // The filter and the product form both have a category list.
+  document.querySelectorAll('select[name="category"]').forEach((select) => {
+    select.insertAdjacentHTML('beforeend', options.join(''));
+  });
 }
 
 /* ---------- Filters and pages ---------- */
@@ -80,12 +89,12 @@ function applyFilters() {
   state.category = filters.category.value;
   state.sort = filters.sort.value;
   state.page = 1;
-  loadProducts();
+  return loadProducts();
 }
 
 function clearFilters() {
   filters.reset();
-  applyFilters();
+  return applyFilters();
 }
 
 function goToPage(page) {
@@ -100,6 +109,43 @@ function setLayout(layout) {
   for (const button of layoutButtons.children) {
     button.setAttribute('aria-pressed', String(button.value === layout));
   }
+}
+
+/* ---------- Add and edit ---------- */
+
+// One listener for all rows and cards (event delegation), so it also works
+// for products that are drawn later.
+function handleProductClick(event) {
+  const button = event.target.closest('[data-action]');
+  if (!button) return;
+
+  const id = Number(button.closest('[data-id]').dataset.id);
+  const product = state.products.find((item) => item.id === id);
+  if (button.dataset.action === 'edit') openEditForm(product);
+}
+
+function openAddForm() {
+  openProductForm({
+    onSave: async (values) => {
+      const product = await addProduct(values);
+      showToast(`${product.title} was added`);
+      // New products are at the top of page 1, so go there to show it.
+      clearFilters().then(() => highlight(product.id));
+    },
+  });
+}
+
+function openEditForm(product) {
+  openProductForm({
+    product,
+    onSave: async (values) => {
+      const updated = await updateProduct(product, values);
+      state.products = state.products.map((item) => (item.id === updated.id ? updated : item));
+      render();
+      highlight(updated.id);
+      showToast(`${updated.title} was saved`);
+    },
+  });
 }
 
 /* ---------- Drawing ---------- */
@@ -127,6 +173,11 @@ function render() {
   cards.innerHTML = state.products.map(productCard).join('');
   count.textContent = `${state.total} ${state.total === 1 ? 'product' : 'products'}`;
   renderPagination(pages, { page: state.page, pageCount: state.pageCount, onChange: goToPage });
+}
+
+// A short green flash, so you see which product changed.
+function highlight(id) {
+  list.querySelectorAll(`[data-id="${id}"]`).forEach((item) => item.classList.add('flash'));
 }
 
 function showEmpty() {

@@ -1,5 +1,6 @@
 import { PAGE_SIZE } from '../config.js';
 import { apiRequest } from './api.js';
+import { applyLocalChanges, isAddedHere, rememberAdded, rememberEdited } from './localChanges.js';
 
 // Ask only for the fields we show. The full product is about five times bigger.
 const FIELDS = 'title,description,category,brand,price,stock,rating,thumbnail';
@@ -12,8 +13,28 @@ export const getCategories = () => apiRequest('/products/category-list');
  * @param signal  lets the caller cancel this request
  */
 export async function getProducts(filters, signal) {
-  const { products, total } = await fetchPage(filters, signal);
-  return { products, total, pageCount: Math.ceil(total / PAGE_SIZE) };
+  const answer = await fetchPage(filters, signal);
+  return {
+    ...applyLocalChanges(answer, filters),
+    pageCount: Math.ceil(answer.total / PAGE_SIZE),
+  };
+}
+
+export async function addProduct(values) {
+  const answer = await apiRequest('/products/add', { method: 'POST', body: values });
+  // DummyJSON gives every new product the id 195, so we need our own unique id.
+  const product = { ...answer, id: Date.now() };
+  rememberAdded(product);
+  return product;
+}
+
+export async function updateProduct(product, values) {
+  const answer = isAddedHere(product.id)
+    ? values
+    : await apiRequest(`/products/${product.id}`, { method: 'PUT', body: values });
+  const updated = { ...product, ...answer };
+  rememberEdited(updated);
+  return updated;
 }
 
 async function fetchPage({ page, search, category, sort }, signal) {
