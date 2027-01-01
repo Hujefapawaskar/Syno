@@ -28,6 +28,7 @@ async function start() {
     user = await loadProfile();
   } catch (error) {
     return showMessage(loader, {
+      heading: 'h1',
       iconName: 'offline',
       title: 'Could not load your profile',
       text: error.message,
@@ -66,6 +67,7 @@ function openView() {
 // Somebody typed the address by hand. The data is never requested.
 function showNoAccess(view) {
   showMessage(view, {
+    heading: 'h1',
     iconName: 'lock',
     title: 'You have no access to this page',
     text: 'Your role is not allowed to see it. Ask an admin if you need it.',
