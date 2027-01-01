@@ -96,8 +96,56 @@
             </button>
           </div>
 
+          <!-- Numbers about the whole store, filled by components/stats.js -->
+          <dl id="stats" class="mt-6 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-[1fr_1fr_1fr_1.35fr]">
+            <div class="stat card">
+              <dt>
+                Products
+                <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#box"></use></svg></span>
+              </dt>
+              <dd class="stat-value" data-stat="products"><span class="skeleton"></span></dd>
+              <dd class="stat-note">in <span data-stat="categories">all</span> categories</dd>
+            </div>
+
+            <div class="stat card">
+              <dt>
+                Stock value
+                <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#wallet"></use></svg></span>
+              </dt>
+              <dd class="stat-value" data-stat="value"><span class="skeleton"></span></dd>
+              <dd class="stat-note">price × items in stock</dd>
+            </div>
+
+            <div class="stat card">
+              <dt>
+                Average rating
+                <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#star"></use></svg></span>
+              </dt>
+              <dd class="stat-value" data-stat="rating"><span class="skeleton"></span></dd>
+              <dd class="stat-note">out of 5 stars</dd>
+            </div>
+
+            <div class="stat card">
+              <dt>
+                Stock levels
+                <span class="stat-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#layers"></use></svg></span>
+              </dt>
+              <!-- The bar repeats the numbers below it, so screen readers skip it -->
+              <dd class="stock-bar" aria-hidden="true">
+                <span class="bg-good" data-part="good"></span>
+                <span class="bg-warn" data-part="warn"></span>
+                <span class="bg-bad" data-part="bad"></span>
+              </dd>
+              <dd class="stock-legend">
+                <span class="before:bg-good">In stock <b data-stat="stock-good">–</b></span>
+                <span class="before:bg-warn">Low <b data-stat="stock-warn">–</b></span>
+                <span class="before:bg-bad">Sold out <b data-stat="stock-bad">–</b></span>
+              </dd>
+            </div>
+          </dl>
+
           <!-- Search, filter and sort -->
-          <form id="product-filters" class="mt-6 grid grid-cols-2 gap-2 md:flex" role="search">
+          <form id="product-filters" class="mt-4 grid grid-cols-2 gap-2 md:flex" role="search">
             <div class="search-box col-span-2 md:flex-1">
               <label for="search" class="sr-only">Search products</label>
               <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#search"></use></svg>

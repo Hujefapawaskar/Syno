@@ -5,6 +5,15 @@ const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'U
 // 1999.99 -> "$1,999.99"
 export const formatPrice = (value) => dollars.format(value);
 
+// 17172492 -> "$17.2M"
+const shortDollars = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  notation: 'compact',
+  maximumFractionDigits: 1,
+});
+export const formatShortPrice = (value) => shortDollars.format(value);
+
 // "mens-shirts" -> "Mens Shirts"
 export const formatCategory = (slug) =>
   slug.replaceAll('-', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());

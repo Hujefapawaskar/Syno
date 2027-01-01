@@ -34,7 +34,6 @@ export function productCard(product) {
     <li data-id="${product.id}">
       <article class="product-card card">
         ${productImage(product, 'aspect-4/3 w-full rounded-xl p-4')}
-        <div class="card-actions">${actionButtons(product)}</div>
         <div class="p-2 pt-3">
           <p class="text-muted truncate text-xs">${escapeHtml(formatCategory(product.category))}</p>
           <h2 class="mt-0.5 truncate font-medium">${escapeHtml(product.title)}</h2>
@@ -43,6 +42,7 @@ export function productCard(product) {
             ${rating(product.rating)}
           </div>
           <div class="mt-3">${stockBadge(product.stock)}</div>
+          <div class="card-actions">${actionButtons(product)}</div>
         </div>
       </article>
     </li>`;

@@ -441,6 +441,50 @@
 /* ---------- 8. Products and users ---------- */
 
 @layer components {
+  .stat {
+    @apply hover:border-line-strong p-4 transition-colors duration-300;
+  }
+
+  .stat dt {
+    @apply text-muted flex items-center justify-between font-medium;
+  }
+
+  .stat-icon {
+    @apply bg-subtle text-muted grid size-9 place-items-center rounded-xl transition-colors duration-300;
+  }
+
+  .stat:hover .stat-icon {
+    @apply bg-brand text-on-brand;
+  }
+
+  .stat-value {
+    @apply mt-1 text-2xl font-semibold tracking-tight sm:text-3xl;
+  }
+
+  .stat-value .skeleton {
+    @apply my-1 block h-7 w-20;
+  }
+
+  .stat-note {
+    @apply text-muted mt-0.5 text-xs;
+  }
+
+  .stock-bar {
+    @apply bg-subtle mt-3 flex h-2 gap-0.5 overflow-hidden rounded-full;
+  }
+
+  .stock-legend {
+    @apply text-muted mt-3 flex flex-wrap gap-x-3 gap-y-1 text-xs;
+  }
+
+  .stock-legend span {
+    @apply inline-flex items-center gap-1.5 before:size-2 before:rounded-full before:content-[""];
+  }
+
+  .stock-legend b {
+    @apply text-ink font-semibold;
+  }
+
   .data-table {
     @apply w-full text-left;
   }
@@ -503,19 +547,23 @@
     @apply scale-110;
   }
 
-  /* Edit and delete on top of the picture in a card. */
+  /* Edit and delete in a card. Touch screens: a row of two large buttons. */
   .card-actions {
-    @apply absolute top-3.5 right-3.5 flex gap-1;
+    @apply mt-3 flex gap-2 empty:hidden;
   }
 
   .card-actions .icon-btn {
-    @apply bg-surface text-ink size-9 shadow-sm;
+    @apply bg-subtle text-ink w-full;
   }
 
-  /* With a mouse the card buttons appear on hover. Touch screens always show them. */
+  /* With a mouse: small buttons on the picture that appear on hover. */
   @media (hover: hover) {
     .card-actions {
-      @apply opacity-0 transition-opacity duration-200;
+      @apply absolute top-3.5 right-3.5 m-0 gap-1 opacity-0 transition-opacity duration-200;
+    }
+
+    .card-actions .icon-btn {
+      @apply bg-surface size-9 shadow-sm;
     }
 
     .product-card:hover .card-actions,

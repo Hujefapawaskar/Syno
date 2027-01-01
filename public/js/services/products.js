@@ -13,6 +13,15 @@ const FIELDS = 'title,description,category,brand,price,stock,rating,thumbnail';
 
 export const getCategories = () => apiRequest('/products/category-list');
 
+// A light version of all products, only for the numbers on top of the page.
+// It is loaded once. After that only our own changes are added to it.
+let allProducts = null;
+
+export async function getAllProducts() {
+  allProducts ??= await apiRequest('/products?limit=0&select=category,price,stock,rating');
+  return applyLocalChanges(allProducts, { page: 1, search: '', category: '' }).products;
+}
+
 /**
  * One page of products: { products, total, pageCount }.
  * @param filters { page, search, category, sort }  sort looks like "price-asc"

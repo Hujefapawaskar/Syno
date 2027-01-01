@@ -3,9 +3,17 @@ import { showMessage } from '../components/message.js';
 import { renderPagination } from '../components/pagination.js';
 import { openProductForm } from '../components/productForm.js';
 import { productCard, productRow, skeletonCard, skeletonRow } from '../components/productList.js';
+import { hideStats, renderStats } from '../components/stats.js';
 import { showToast } from '../components/toast.js';
 import { PAGE_SIZE, SEARCH_DELAY } from '../config.js';
-import { addProduct, deleteProduct, getCategories, getProducts, updateProduct } from '../services/products.js';
+import {
+  addProduct,
+  deleteProduct,
+  getAllProducts,
+  getCategories,
+  getProducts,
+  updateProduct,
+} from '../services/products.js';
 import { debounce } from '../utils/debounce.js';
 import { formatCategory } from '../utils/format.js';
 import { escapeHtml } from '../utils/html.js';
@@ -53,11 +61,16 @@ export function openProducts() {
   document.querySelector('#add-product')?.addEventListener('click', openAddForm);
 
   setLayout(localStorage.getItem('layout') ?? 'table');
-  loadCategories();
-  loadProducts();
+  loadEverything();
 }
 
 /* ---------- Loading ---------- */
+
+function loadEverything() {
+  loadCategories();
+  updateStats();
+  loadProducts();
+}
 
 async function loadProducts() {
   currentRequest?.abort(); // a slow old answer must not replace a newer one
@@ -72,8 +85,25 @@ async function loadProducts() {
   }
 }
 
+async function updateStats() {
+  try {
+    renderStats(await getAllProducts());
+  } catch {
+    hideStats();
+  }
+}
+
 async function loadCategories() {
-  const categories = await getCategories();
+  const isLoaded = filters.category.options.length > 1;
+  if (isLoaded) return;
+
+  let categories;
+  try {
+    categories = await getCategories();
+  } catch {
+    return showToast('Could not load the categories', 'bad');
+  }
+
   const options = categories.map(
     (slug) => `<option value="${escapeHtml(slug)}">${escapeHtml(formatCategory(slug))}</option>`,
   );
@@ -130,6 +160,7 @@ function openAddForm() {
   openProductForm({
     onSave: async (values) => {
       const product = await addProduct(values);
+      updateStats();
       showToast(`${product.title} was added`);
       // New products are at the top of page 1, so go there to show it.
       clearFilters().then(() => highlight(product.id));
@@ -144,6 +175,7 @@ function openEditForm(product) {
       const updated = await updateProduct(product, values);
       state.products = state.products.map((item) => (item.id === updated.id ? updated : item));
       render();
+      updateStats();
       highlight(updated.id);
       showToast(`${updated.title} was saved`);
     },
@@ -159,6 +191,7 @@ function askToDelete(product) {
       await deleteProduct(product);
       state.products = state.products.filter((item) => item.id !== product.id);
       state.total -= 1;
+      updateStats();
       showToast(`${product.title} was deleted`);
 
       const wasLastOnPage = state.products.length === 0 && state.page > 1;
@@ -219,6 +252,6 @@ function showError(text) {
     title: 'Could not load the products',
     text,
     buttonText: 'Try again',
-    onClick: loadProducts,
+    onClick: loadEverything,
   });
 }
