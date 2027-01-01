@@ -385,3 +385,106 @@
     background-color: var(--brand);
   }
 }
+
+/* ---------- 8. Products and users ---------- */
+
+@layer components {
+  .data-table {
+    @apply w-full text-left;
+  }
+
+  .data-table th {
+    @apply border-line text-muted border-b px-4 py-3 text-xs font-medium whitespace-nowrap;
+  }
+
+  .data-table td {
+    @apply border-line border-b px-4 py-3;
+  }
+
+  .data-table tbody tr {
+    @apply hover:bg-subtle transition-colors duration-200;
+  }
+
+  .data-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  /* Phones always show cards. From 768px the data-layout attribute decides. */
+  .product-table {
+    @apply hidden;
+  }
+
+  .product-cards {
+    @apply grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4;
+  }
+
+  @media (width >= 48rem) {
+    [data-layout="table"] .product-table {
+      @apply block;
+    }
+
+    [data-layout="table"] .product-cards {
+      @apply hidden;
+    }
+  }
+
+  .product-card {
+    @apply hover:border-line-strong relative p-2 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5;
+  }
+
+  /* The pictures have no background, so they get a soft tile behind them. */
+  .product-image {
+    @apply bg-tile block shrink-0 overflow-hidden text-[#5b6556];
+  }
+
+  .product-image img {
+    @apply size-full object-contain transition-transform duration-500 ease-out;
+  }
+
+  .product-card:hover img,
+  .data-table tr:hover .product-image img {
+    @apply scale-110;
+  }
+
+  /* Stock level: the dot carries the colour, the text says it in words. */
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium whitespace-nowrap;
+  }
+
+  .badge::before {
+    @apply size-1.5 rounded-full content-[""];
+  }
+
+  .badge-good {
+    @apply bg-good-soft text-good-text before:bg-good;
+  }
+
+  .badge-warn {
+    @apply bg-warn-soft text-warn-text before:bg-warn;
+  }
+
+  .badge-bad {
+    @apply bg-bad-soft text-bad-text before:bg-bad;
+  }
+
+  .icon-star {
+    @apply size-4 fill-[#fbb315] stroke-[#fbb315];
+  }
+
+  /* Grey loading boxes with a light passing over them. */
+  .skeleton {
+    @apply rounded-lg;
+    background: linear-gradient(90deg, var(--subtle) 30%, var(--line) 50%, var(--subtle) 70%);
+    background-size: 300% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}

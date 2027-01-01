@@ -2,13 +2,14 @@ import { showMessage } from '../components/message.js';
 import { setActiveLink, setupSidebar } from '../components/sidebar.js';
 import { loadProfile } from '../services/auth.js';
 import { getAccessToken, logout } from '../services/session.js';
+import { openProducts } from '../views/products.js';
 
 const loader = document.querySelector('#page-loader');
 
 // The dashboard has two screens. The part after # in the address picks one:
 // index.html#products or index.html#users.
 const views = {
-  products: { title: 'Products', open: () => {} },
+  products: { title: 'Products', open: openProducts },
   users: { title: 'Users', open: () => {} },
 };
 

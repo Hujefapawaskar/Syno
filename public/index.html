@@ -81,6 +81,29 @@
         <section id="products-view" aria-labelledby="products-title" hidden>
           <h1 id="products-title" class="text-2xl font-semibold tracking-tight">Products</h1>
           <p class="text-muted mt-1">Everything in the team store.</p>
+
+          <!-- Table on tablet and desktop, cards on phones -->
+          <div id="product-list" class="mt-6" data-layout="table">
+            <div class="product-table card overflow-hidden">
+              <table class="data-table">
+                <caption class="sr-only">Products</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Product</th>
+                    <th scope="col" class="hidden w-40 xl:table-cell">Category</th>
+                    <th scope="col" class="w-28 text-right">Price</th>
+                    <th scope="col" class="w-36">Stock</th>
+                    <th scope="col" class="hidden w-24 xl:table-cell">Rating</th>
+                  </tr>
+                </thead>
+                <tbody id="product-rows"></tbody>
+              </table>
+            </div>
+            <ul id="product-cards" class="product-cards"></ul>
+          </div>
+
+          <!-- Empty state and error state -->
+          <div id="product-message"></div>
         </section>
 
         <!-- ==================== Users ==================== -->
