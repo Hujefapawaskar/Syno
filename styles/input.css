@@ -279,3 +279,109 @@
     @apply absolute inset-x-0 bottom-0 bg-linear-to-t from-[#141a12] via-[#141a12]/85 to-transparent p-10 pt-40 text-3xl font-semibold tracking-tight text-balance text-white;
   }
 }
+
+/* ---------- 7. Dashboard layout ---------- */
+
+@layer components {
+  /* Covers everything until we know who is logged in. */
+  .page-loader {
+    @apply bg-page text-muted fixed inset-0 z-50 grid place-content-center justify-items-center gap-5 p-6 transition duration-300;
+  }
+
+  .page-loader.is-done {
+    @apply invisible opacity-0;
+  }
+
+  /* Four boxes on a shelf that light up one after another. */
+  .shelf-loader {
+    @apply grid grid-cols-2 gap-1.5;
+  }
+
+  .shelf-loader span {
+    @apply bg-line-strong size-4 rounded-[5px];
+    animation: shelf 1.2s ease-in-out infinite;
+  }
+
+  .shelf-loader span:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  .shelf-loader span:nth-child(4) {
+    animation-delay: 0.3s;
+  }
+
+  .shelf-loader span:nth-child(3) {
+    animation-delay: 0.45s;
+  }
+
+  .sidebar {
+    @apply border-line bg-surface fixed inset-y-0 left-0 z-30 flex w-64 flex-col gap-6 overflow-y-auto border-r p-4;
+  }
+
+  .sidebar-overlay {
+    @apply pointer-events-none fixed inset-0 z-20 bg-black/50 opacity-0 transition-opacity duration-300 lg:hidden;
+  }
+
+  /* Phones and tablets: the sidebar waits on the left and slides in.
+     "visibility" also keeps the closed menu out of the Tab order. */
+  @media (width < 64rem) {
+    .sidebar {
+      visibility: hidden;
+      translate: -100%;
+      transition:
+        translate 0.3s ease,
+        visibility 0s 0.3s;
+    }
+
+    .sidebar.is-open {
+      visibility: visible;
+      translate: 0;
+      transition: translate 0.3s ease;
+    }
+
+    .sidebar.is-open + .sidebar-overlay {
+      @apply pointer-events-auto opacity-100;
+    }
+  }
+
+  .nav-link {
+    @apply text-muted hover:bg-subtle hover:text-ink flex h-11 items-center gap-3 rounded-xl px-3 font-medium transition-colors duration-200;
+  }
+
+  .nav-link .icon {
+    @apply transition-transform duration-200;
+  }
+
+  .nav-link:hover .icon {
+    @apply translate-x-0.5;
+  }
+
+  .nav-link[aria-current="page"] {
+    @apply bg-brand text-on-brand;
+  }
+
+  /* "Nothing here" and "something failed" boxes. */
+  .message {
+    @apply mx-auto flex max-w-sm flex-col items-center px-6 py-16 text-center;
+  }
+
+  .message-icon {
+    @apply bg-subtle text-muted mb-4 grid size-14 place-items-center rounded-2xl;
+  }
+
+  .message-icon .icon {
+    @apply size-6;
+  }
+}
+
+@keyframes shelf {
+  0%,
+  60%,
+  100% {
+    scale: 1;
+  }
+  30% {
+    scale: 1.2;
+    background-color: var(--brand);
+  }
+}

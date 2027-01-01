@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Products · Team Store</title>
+    <meta name="description" content="Product management dashboard for the team store." />
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/output.css" />
+    <script type="module" src="js/pages/dashboard.js"></script>
+  </head>
+
+  <body>
+    <!-- Visible until the profile is loaded, so logged-out visitors never see the dashboard. -->
+    <div id="page-loader" class="page-loader">
+      <div class="shelf-loader" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <p role="status">Opening the store…</p>
+    </div>
+
+    <!-- ==================== Sidebar ==================== -->
+    <aside id="sidebar" class="sidebar">
+      <div class="flex items-center justify-between">
+        <a href="#products" class="logo">
+          <img src="assets/favicon.svg" alt="" width="32" height="32" />
+          Team Store
+        </a>
+        <button id="close-menu" type="button" class="icon-btn lg:hidden" aria-label="Close menu">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg>
+        </button>
+      </div>
+
+      <nav aria-label="Main">
+        <ul class="space-y-1">
+          <li>
+            <a href="#products" class="nav-link">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#box"></use></svg>
+              Products
+            </a>
+          </li>
+          <li>
+            <a href="#users" class="nav-link">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#users"></use></svg>
+              Users
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="border-line mt-auto flex items-center gap-3 border-t pt-4">
+        <img id="profile-image" alt="" width="40" height="40" class="bg-tile size-10 rounded-full" />
+        <div class="min-w-0 flex-1">
+          <p id="profile-name" class="truncate font-medium"></p>
+          <p id="profile-role" class="text-muted text-xs capitalize"></p>
+        </div>
+        <button id="logout" type="button" class="icon-btn" aria-label="Log out" title="Log out">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#logout"></use></svg>
+        </button>
+      </div>
+    </aside>
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <div class="lg:pl-64">
+      <!-- Top bar, only on phones and tablets -->
+      <header class="border-line bg-surface sticky top-0 z-10 flex items-center gap-2 border-b px-3 py-2 lg:hidden">
+        <button
+          id="open-menu"
+          type="button"
+          class="icon-btn"
+          aria-label="Open menu"
+          aria-controls="sidebar"
+          aria-expanded="false"
+        >
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"></use></svg>
+        </button>
+        <span class="logo">Team Store</span>
+      </header>
+
+      <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:p-8">
+        <!-- ==================== Products ==================== -->
+        <section id="products-view" aria-labelledby="products-title" hidden>
+          <h1 id="products-title" class="text-2xl font-semibold tracking-tight">Products</h1>
+          <p class="text-muted mt-1">Everything in the team store.</p>
+        </section>
+
+        <!-- ==================== Users ==================== -->
+        <section id="users-view" aria-labelledby="users-title" hidden>
+          <h1 id="users-title" class="text-2xl font-semibold tracking-tight">Users</h1>
+          <p class="text-muted mt-1">Everyone with an account.</p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
