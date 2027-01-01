@@ -10,7 +10,6 @@ import { debounce } from '../utils/debounce.js';
 import { formatCategory } from '../utils/format.js';
 import { escapeHtml } from '../utils/html.js';
 
-const addButton = document.querySelector('#add-product');
 const filters = document.querySelector('#product-filters');
 const layoutButtons = document.querySelector('#layout-buttons');
 const list = document.querySelector('#product-list');
@@ -49,8 +48,9 @@ export function openProducts() {
     if (button) setLayout(button.value);
   });
 
-  addButton.addEventListener('click', openAddForm);
   list.addEventListener('click', handleProductClick);
+  // The "user" role has no add button, so it may be missing.
+  document.querySelector('#add-product')?.addEventListener('click', openAddForm);
 
   setLayout(localStorage.getItem('layout') ?? 'table');
   loadCategories();

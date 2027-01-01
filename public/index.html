@@ -38,7 +38,7 @@
               Products
             </a>
           </li>
-          <li>
+          <li data-permission="user:view">
             <a href="#users" class="nav-link">
               <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#users"></use></svg>
               Users
@@ -47,7 +47,13 @@
         </ul>
       </nav>
 
-      <div class="border-line mt-auto flex items-center gap-3 border-t pt-4">
+      <!-- Shows what the logged-in role may do -->
+      <section class="bg-subtle mt-auto rounded-2xl p-4" aria-labelledby="access-title">
+        <h2 id="access-title" class="font-medium">Your access</h2>
+        <ul id="access-list" class="mt-3 space-y-2"></ul>
+      </section>
+
+      <div class="border-line flex items-center gap-3 border-t pt-4">
         <img id="profile-image" alt="" width="40" height="40" class="bg-tile size-10 rounded-full" />
         <div class="min-w-0 flex-1">
           <p id="profile-name" class="truncate font-medium"></p>
@@ -84,7 +90,7 @@
               <h1 id="products-title" class="text-2xl font-semibold tracking-tight">Products</h1>
               <p class="text-muted mt-1">Everything in the team store.</p>
             </div>
-            <button id="add-product" type="button" class="btn btn-primary">
+            <button id="add-product" type="button" class="btn btn-primary" data-permission="product:add">
               <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"></use></svg>
               Add product
             </button>
@@ -142,7 +148,7 @@
                     <th scope="col" class="w-28 text-right">Price</th>
                     <th scope="col" class="w-36">Stock</th>
                     <th scope="col" class="hidden w-24 xl:table-cell">Rating</th>
-                    <th scope="col" class="w-28"><span class="sr-only">Actions</span></th>
+                    <th scope="col" class="w-28" data-permission="product:edit"><span class="sr-only">Actions</span></th>
                   </tr>
                 </thead>
                 <tbody id="product-rows"></tbody>

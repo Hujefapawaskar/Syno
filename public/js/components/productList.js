@@ -1,5 +1,6 @@
 import { formatCategory, formatPrice, getStockLevel } from '../utils/format.js';
 import { escapeHtml, icon } from '../utils/html.js';
+import { can } from '../utils/permissions.js';
 
 // One product as a table row (tablet and desktop).
 export function productRow(product) {
@@ -23,7 +24,7 @@ export function productRow(product) {
       <td class="text-right font-medium tabular-nums">${formatPrice(product.price)}</td>
       <td>${stockBadge(product.stock)}</td>
       <td class="hidden xl:table-cell">${rating(product.rating)}</td>
-      <td><div class="flex justify-end">${actionButtons(product)}</div></td>
+      ${can('product:edit') ? `<td><div class="flex justify-end">${actionButtons(product)}</div></td>` : ''}
     </tr>`;
 }
 
@@ -50,13 +51,16 @@ export function productCard(product) {
 // One click listener in views/products.js handles these, using data-action.
 function actionButtons(product) {
   const title = escapeHtml(product.title);
-  return `
+  const editButton = `
     <button type="button" class="icon-btn" data-action="edit" aria-label="Edit ${title}" title="Edit">
       ${icon('edit')}
-    </button>
+    </button>`;
+  const deleteButton = `
     <button type="button" class="icon-btn icon-btn-danger" data-action="delete" aria-label="Delete ${title}" title="Delete">
       ${icon('trash')}
     </button>`;
+
+  return (can('product:edit') ? editButton : '') + (can('product:delete') ? deleteButton : '');
 }
 
 // The title is always next to the picture, so the picture needs no alt text.

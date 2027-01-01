@@ -2,6 +2,7 @@ import { showMessage } from '../components/message.js';
 import { setActiveLink, setupSidebar } from '../components/sidebar.js';
 import { loadProfile } from '../services/auth.js';
 import { getAccessToken, logout } from '../services/session.js';
+import { can, removeForbiddenElements } from '../utils/permissions.js';
 import { openProducts } from '../views/products.js';
 
 const loader = document.querySelector('#page-loader');
@@ -9,8 +10,8 @@ const loader = document.querySelector('#page-loader');
 // The dashboard has two screens. The part after # in the address picks one:
 // index.html#products or index.html#users.
 const views = {
-  products: { title: 'Products', open: openProducts },
-  users: { title: 'Users', open: () => {} },
+  products: { title: 'Products', permission: 'product:view', open: openProducts },
+  users: { title: 'Users', permission: 'user:view', open: () => {} },
 };
 
 start();
@@ -32,6 +33,7 @@ async function start() {
     });
   }
 
+  removeForbiddenElements();
   setupSidebar(user);
   openView();
   window.addEventListener('hashchange', openView);
@@ -47,7 +49,20 @@ function openView() {
   }
   document.title = `${views[name].title} · Team Store`;
   setActiveLink(name);
-  views[name].open();
+
+  if (can(views[name].permission)) views[name].open();
+  else showNoAccess(document.querySelector(`#${name}-view`));
+}
+
+// Somebody typed the address by hand. The data is never requested.
+function showNoAccess(view) {
+  showMessage(view, {
+    iconName: 'lock',
+    title: 'You have no access to this page',
+    text: 'Your role is not allowed to see it. Ask an admin if you need it.',
+    buttonText: 'Back to products',
+    onClick: () => (location.hash = 'products'),
+  });
 }
 
 // Two cases where this page is still on screen after a logout:
