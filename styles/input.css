@@ -76,10 +76,10 @@
   --muted: #9ca697;
   --tile: #c9cfc3;
 
-  --primary: #c5f04a;
-  --primary-hover: #d6f97a;
-  --on-primary: #141a12;
-  --focus: #c5f04a;
+  --primary: var(--brand);
+  --primary-hover: color-mix(in oklab, var(--brand), white 30%);
+  --on-primary: var(--on-brand);
+  --focus: var(--brand);
 
   --good-text: #5fd068;
   --good-soft: #12291a;
