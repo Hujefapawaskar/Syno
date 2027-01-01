@@ -1,4 +1,5 @@
 import { showMessage } from '../components/message.js';
+import { renderPagination } from '../components/pagination.js';
 import { productCard, productRow, skeletonCard, skeletonRow } from '../components/productList.js';
 import { PAGE_SIZE, SEARCH_DELAY } from '../config.js';
 import { getCategories, getProducts } from '../services/products.js';
@@ -11,6 +12,8 @@ const layoutButtons = document.querySelector('#layout-buttons');
 const list = document.querySelector('#product-list');
 const rows = document.querySelector('#product-rows');
 const cards = document.querySelector('#product-cards');
+const count = document.querySelector('#product-count');
+const pages = document.querySelector('#product-pages');
 const message = document.querySelector('#product-message');
 
 // Everything this screen needs to draw itself.
@@ -20,6 +23,8 @@ const state = {
   category: '',
   sort: '',
   products: [],
+  total: 0,
+  pageCount: 1,
 };
 
 let isOpened = false;
@@ -53,8 +58,7 @@ async function loadProducts() {
 
   showLoading();
   try {
-    const { products } = await getProducts(state, currentRequest.signal);
-    state.products = products;
+    Object.assign(state, await getProducts(state, currentRequest.signal)); // products, total, pageCount
     render();
   } catch (error) {
     if (error.name !== 'AbortError') showError(error.message);
@@ -69,7 +73,7 @@ async function loadCategories() {
   filters.category.insertAdjacentHTML('beforeend', options.join(''));
 }
 
-/* ---------- Filters ---------- */
+/* ---------- Filters and pages ---------- */
 
 function applyFilters() {
   state.search = filters.search.value.trim();
@@ -82,6 +86,12 @@ function applyFilters() {
 function clearFilters() {
   filters.reset();
   applyFilters();
+}
+
+function goToPage(page) {
+  state.page = page;
+  loadProducts();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function setLayout(layout) {
@@ -115,6 +125,8 @@ function render() {
 
   rows.innerHTML = state.products.map(productRow).join('');
   cards.innerHTML = state.products.map(productCard).join('');
+  count.textContent = `${state.total} ${state.total === 1 ? 'product' : 'products'}`;
+  renderPagination(pages, { page: state.page, pageCount: state.pageCount, onChange: goToPage });
 }
 
 function showEmpty() {

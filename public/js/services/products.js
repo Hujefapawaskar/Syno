@@ -7,11 +7,16 @@ const FIELDS = 'title,description,category,brand,price,stock,rating,thumbnail';
 export const getCategories = () => apiRequest('/products/category-list');
 
 /**
- * One page of products.
+ * One page of products: { products, total, pageCount }.
  * @param filters { page, search, category, sort }  sort looks like "price-asc"
  * @param signal  lets the caller cancel this request
  */
-export async function getProducts({ page, search, category, sort }, signal) {
+export async function getProducts(filters, signal) {
+  const { products, total } = await fetchPage(filters, signal);
+  return { products, total, pageCount: Math.ceil(total / PAGE_SIZE) };
+}
+
+async function fetchPage({ page, search, category, sort }, signal) {
   const skip = (page - 1) * PAGE_SIZE;
   const query = new URLSearchParams({ limit: PAGE_SIZE, skip, select: FIELDS });
 

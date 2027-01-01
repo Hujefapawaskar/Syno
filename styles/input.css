@@ -208,6 +208,12 @@
     @apply pl-11;
   }
 
+  /* The browser's own "clear" button, in our colour instead of blue. */
+  .search-box .input::-webkit-search-cancel-button {
+    @apply bg-muted size-4 cursor-pointer appearance-none;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+  }
+
   /* Normal <select>, only with our own arrow. */
   .select {
     @apply relative;
@@ -401,7 +407,7 @@
   }
 
   .message-icon {
-    @apply bg-subtle text-muted mb-4 grid size-14 place-items-center rounded-2xl;
+    @apply border-line bg-surface text-muted mb-4 grid size-14 place-items-center rounded-2xl border;
   }
 
   .message-icon .icon {
@@ -484,6 +490,14 @@
   .product-card:hover img,
   .data-table tr:hover .product-image img {
     @apply scale-110;
+  }
+
+  .pagination {
+    @apply flex items-center gap-1;
+  }
+
+  .page-btn {
+    @apply hover:bg-surface aria-[current=page]:bg-primary aria-[current=page]:text-on-primary grid size-10 cursor-pointer place-items-center rounded-xl font-medium tabular-nums transition-colors duration-200 disabled:pointer-events-none disabled:opacity-35;
   }
 
   /* Stock level: the dot carries the colour, the text says it in words. */
