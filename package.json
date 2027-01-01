@@ -1,0 +1,18 @@
+{
+  "name": "team-store-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Product management dashboard built with HTML, Tailwind CSS and vanilla JavaScript.",
+  "scripts": {
+    "dev": "concurrently -k -n css,web \"npm:dev:css\" \"npm:dev:web\"",
+    "dev:css": "tailwindcss -i styles/input.css -o public/css/output.css --watch",
+    "dev:web": "browser-sync start --server public --files public --no-ui --no-notify",
+    "build": "tailwindcss -i styles/input.css -o public/css/output.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "browser-sync": "^3.0.4",
+    "concurrently": "^10.1.0",
+    "tailwindcss": "^4.3.5"
+  }
+}

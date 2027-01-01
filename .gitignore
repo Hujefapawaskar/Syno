@@ -1,0 +1,8 @@
+node_modules/
+
+# made by "npm run dev" and "npm run build"
+public/css/output.css
+
+.vercel
+.DS_Store
+*.log

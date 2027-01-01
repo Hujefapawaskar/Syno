@@ -1,0 +1,240 @@
+/* ==========================================================================
+   Team Store styles
+
+   1. Tailwind setup
+   2. Theme colours (light and dark)
+   3. Base
+   4. Reusable classes: icons, buttons, inputs, cards, badges
+   5. Loaders
+
+   Edit this file, not public/css/output.css. "npm run dev" rebuilds that one.
+   ========================================================================== */
+
+/* ---------- 1. Tailwind setup ---------- */
+
+@import "tailwindcss" source(none);
+@source "../public/**/*.{html,js}";
+@source not "../public/js/vendor";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "Geist";
+  src: url("../assets/fonts/geist.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* ---------- 2. Theme colours ---------- */
+
+:root {
+  color-scheme: light;
+
+  --page: #f4f6f1;
+  --surface: #ffffff;
+  --subtle: #eff2ea;
+  --line: #e0e5d9;
+  --line-strong: #bfc8b5;
+  --ink: #141a12;
+  --muted: #5b6556;
+  --tile: #eef1ea;
+
+  --brand: #c5f04a;
+  --on-brand: #141a12;
+  --primary: #141a12;
+  --primary-hover: #2f3a2b;
+  --on-primary: #ffffff;
+  --focus: #5b7f12;
+
+  --good: #0aac23;
+  --good-text: #006c10;
+  --good-soft: #e4f6e6;
+  --warn: #fbb315;
+  --warn-text: #855000;
+  --warn-soft: #fef2d6;
+  --bad: #dc3c3d;
+  --bad-text: #b3261e;
+  --bad-soft: #fce8e7;
+}
+
+/* Dark mode only changes these values. The HTML stays the same. */
+.dark {
+  color-scheme: dark;
+
+  --page: #0c0f0b;
+  --surface: #151914;
+  --subtle: #1e241c;
+  --line: #272e25;
+  --line-strong: #424c3e;
+  --ink: #edf1ea;
+  --muted: #9ca697;
+  --tile: #c9cfc3;
+
+  --primary: #c5f04a;
+  --primary-hover: #d6f97a;
+  --on-primary: #141a12;
+  --focus: #c5f04a;
+
+  --good-text: #5fd068;
+  --good-soft: #12291a;
+  --warn-text: #fbc24d;
+  --warn-soft: #2e2410;
+  --bad-text: #ff938e;
+  --bad-soft: #341917;
+}
+
+/* Turns the variables above into classes: bg-page, text-muted, border-line... */
+@theme inline {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-tile: var(--tile);
+
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+
+  --color-good: var(--good);
+  --color-good-text: var(--good-text);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-text: var(--warn-text);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-text: var(--bad-text);
+  --color-bad-soft: var(--bad-soft);
+}
+
+/* ---------- 3. Base ---------- */
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply bg-page text-ink font-sans text-sm antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    @apply bg-brand text-on-brand;
+  }
+
+  /* People who switch off animations in their system settings get none here. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ---------- 4. Reusable classes ---------- */
+
+@layer components {
+  .icon {
+    @apply size-5 shrink-0 fill-none stroke-current;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .logo {
+    @apply inline-flex items-center gap-2.5 text-base font-semibold tracking-tight;
+  }
+
+  .btn {
+    @apply relative inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl px-4 font-medium whitespace-nowrap transition duration-200 active:scale-[0.97] disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-on-primary hover:bg-primary-hover;
+  }
+
+  .btn-secondary {
+    @apply border-line bg-surface hover:border-line-strong hover:bg-subtle border;
+  }
+
+  .icon-btn {
+    @apply text-muted hover:bg-subtle hover:text-ink inline-grid size-10 cursor-pointer place-items-center rounded-xl transition duration-200 active:scale-[0.94];
+  }
+
+  .card {
+    @apply border-line bg-surface rounded-2xl border;
+  }
+
+  .label {
+    @apply mb-1.5 block font-medium;
+  }
+
+  .input {
+    @apply border-line bg-surface hover:border-line-strong h-11 w-full rounded-xl border px-3.5 text-base transition-colors duration-200 sm:text-sm;
+  }
+
+  .input::placeholder {
+    @apply text-muted;
+  }
+
+  .input[aria-invalid="true"] {
+    @apply border-bad;
+  }
+
+  .field-error {
+    @apply text-bad-text mt-1.5 text-xs empty:hidden;
+  }
+
+  /* Box with a message inside a form or page. */
+  .alert {
+    @apply flex items-start gap-2.5 rounded-xl px-3.5 py-3;
+  }
+
+  .alert-bad {
+    @apply bg-bad-soft text-bad-text;
+  }
+
+  .alert-warn {
+    @apply bg-warn-soft text-warn-text;
+  }
+}
+
+/* ---------- 5. Loaders ---------- */
+
+@layer components {
+  /* Button spinner: hides the text and shows a turning ring in its place. */
+  .btn.is-loading {
+    color: transparent;
+  }
+
+  .btn.is-loading::after {
+    content: "";
+    position: absolute;
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 2px solid var(--on-primary);
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
