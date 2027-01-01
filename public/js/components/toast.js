@@ -1,3 +1,4 @@
+import { popIn, slideOut } from '../utils/animations.js';
 import { icon } from '../utils/html.js';
 
 const box = document.querySelector('#toasts');
@@ -11,6 +12,10 @@ export function showToast(text, type = 'good') {
     <p></p>`;
   toast.querySelector('p').textContent = text; // textContent is safe for any text
   box.append(toast);
+  popIn(toast);
 
-  setTimeout(() => toast.remove(), 3500);
+  setTimeout(async () => {
+    await slideOut(toast);
+    toast.remove();
+  }, 3500);
 }

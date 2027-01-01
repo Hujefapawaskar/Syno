@@ -1,6 +1,7 @@
 import { setupThemeToggle } from '../components/themeToggle.js';
 import { login } from '../services/auth.js';
 import { getAccessToken } from '../services/session.js';
+import { moveProductWall, shake, slideIn } from '../utils/animations.js';
 import { recheckWhileTyping, setLoading, validateForm } from '../utils/forms.js';
 
 const form = document.querySelector('#login-form');
@@ -18,11 +19,13 @@ if (new URLSearchParams(location.search).has('expired')) {
 
 setupThemeToggle();
 recheckWhileTyping(form);
+slideIn('main > *');
+moveProductWall();
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   message.hidden = true;
-  if (!validateForm(form)) return;
+  if (!validateForm(form)) return shake(form);
 
   setLoading(loginButton, true);
   try {
@@ -31,6 +34,7 @@ form.addEventListener('submit', async (event) => {
   } catch (error) {
     showMessage(error.message);
     setLoading(loginButton, false);
+    shake(form);
   }
 });
 

@@ -14,6 +14,7 @@ import {
   getProducts,
   updateProduct,
 } from '../services/products.js';
+import { slideIn, slideOut } from '../utils/animations.js';
 import { debounce } from '../utils/debounce.js';
 import { formatCategory } from '../utils/format.js';
 import { escapeHtml } from '../utils/html.js';
@@ -80,6 +81,8 @@ async function loadProducts() {
   try {
     Object.assign(state, await getProducts(state, currentRequest.signal)); // products, total, pageCount
     render();
+    slideIn(rows.children);
+    slideIn(cards.children);
   } catch (error) {
     if (error.name !== 'AbortError') showError(error.message);
   }
@@ -189,16 +192,21 @@ function askToDelete(product) {
     buttonText: 'Delete',
     onConfirm: async () => {
       await deleteProduct(product);
-      state.products = state.products.filter((item) => item.id !== product.id);
-      state.total -= 1;
       updateStats();
       showToast(`${product.title} was deleted`);
-
-      const wasLastOnPage = state.products.length === 0 && state.page > 1;
-      if (wasLastOnPage) goToPage(state.page - 1);
-      else render();
+      removeFromList(product.id);
     },
   });
+}
+
+async function removeFromList(id) {
+  await slideOut(findItems(id));
+  state.products = state.products.filter((item) => item.id !== id);
+  state.total -= 1;
+
+  const isPageEmpty = state.products.length === 0 && state.page > 1;
+  if (isPageEmpty) goToPage(state.page - 1);
+  else render();
 }
 
 /* ---------- Drawing ---------- */
@@ -231,7 +239,12 @@ function render() {
 
 // A short green flash, so you see which product changed.
 function highlight(id) {
-  list.querySelectorAll(`[data-id="${id}"]`).forEach((item) => item.classList.add('flash'));
+  findItems(id).forEach((item) => item.classList.add('flash'));
+}
+
+// Every product is drawn twice, as a table row and as a card. CSS shows one of them.
+function findItems(id) {
+  return list.querySelectorAll(`[data-id="${id}"]`);
 }
 
 function showEmpty() {

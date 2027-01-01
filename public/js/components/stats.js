@@ -1,6 +1,10 @@
+import { countTo, growBar } from '../utils/animations.js';
 import { formatShortPrice, getStockLevel } from '../utils/format.js';
 
 const section = document.querySelector('#stats');
+const stockBar = section.querySelector('.stock-bar');
+
+let isFirstTime = true;
 
 // The four boxes on top of the products page, counted from all products.
 export function renderStats(products) {
@@ -10,10 +14,13 @@ export function renderStats(products) {
 
   show('products', products.length);
   show('categories', categories.size);
-  show('value', formatShortPrice(totalValue));
-  show('rating', (sum(ratings) / ratings.length).toFixed(1));
+  show('value', totalValue, formatShortPrice);
+  show('rating', sum(ratings) / ratings.length, (value) => value.toFixed(1));
   renderStockBar(products);
   section.hidden = false;
+
+  if (isFirstTime) growBar(stockBar);
+  isFirstTime = false;
 }
 
 // The boxes are extra. If their data fails to load we hide them and the list still works.
@@ -29,14 +36,14 @@ function renderStockBar(products) {
     show(`stock-${level}`, count);
 
     // flex-grow makes each part as wide as its share of all products.
-    const part = section.querySelector(`[data-part="${level}"]`);
+    const part = stockBar.querySelector(`[data-part="${level}"]`);
     part.style.flexGrow = count;
     part.hidden = count === 0;
   }
 }
 
-function show(name, value) {
-  section.querySelector(`[data-stat="${name}"]`).textContent = value;
+function show(name, value, format = Math.round) {
+  countTo(section.querySelector(`[data-stat="${name}"]`), value, format);
 }
 
 const sum = (numbers) => numbers.reduce((total, number) => total + number, 0);

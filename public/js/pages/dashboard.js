@@ -3,6 +3,7 @@ import { setActiveLink, setupSidebar } from '../components/sidebar.js';
 import { setupThemeToggle } from '../components/themeToggle.js';
 import { loadProfile } from '../services/auth.js';
 import { getAccessToken, logout } from '../services/session.js';
+import { slideIn } from '../utils/animations.js';
 import { can, removeForbiddenElements } from '../utils/permissions.js';
 import { openProducts } from '../views/products.js';
 import { openUsers } from '../views/users.js';
@@ -38,6 +39,7 @@ async function start() {
   removeForbiddenElements();
   setupSidebar(user);
   setupThemeToggle();
+  slideIn('.sidebar > *');
   openView();
   window.addEventListener('hashchange', openView);
   loader.classList.add('is-done');
@@ -47,6 +49,8 @@ function openView() {
   const wanted = location.hash.slice(1);
   const name = Object.hasOwn(views, wanted) ? wanted : 'products';
 
+  const view = document.querySelector(`#${name}-view`);
+
   for (const key of Object.keys(views)) {
     document.querySelector(`#${key}-view`).hidden = key !== name;
   }
@@ -54,7 +58,9 @@ function openView() {
   setActiveLink(name);
 
   if (can(views[name].permission)) views[name].open();
-  else showNoAccess(document.querySelector(`#${name}-view`));
+  else showNoAccess(view);
+
+  slideIn(view.children);
 }
 
 // Somebody typed the address by hand. The data is never requested.

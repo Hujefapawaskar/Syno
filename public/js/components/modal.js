@@ -1,13 +1,19 @@
+import { popIn, slideOut } from '../utils/animations.js';
+
 /*
  * Helpers for the <dialog> element. The browser already keeps the focus inside,
  * blocks the page behind it and gives the focus back when it closes.
  */
 export function openModal(dialog) {
   dialog.showModal();
+  popIn(dialog);
 }
 
-export function closeModal(dialog) {
+export async function closeModal(dialog) {
+  dialog.classList.add('is-closing'); // fades the dark background, see input.css
+  await slideOut(dialog);
   dialog.close();
+  dialog.classList.remove('is-closing');
 }
 
 // Call this once for every dialog.

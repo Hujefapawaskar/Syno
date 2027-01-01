@@ -3,6 +3,7 @@ import { renderPagination } from '../components/pagination.js';
 import { skeletonUserCard, skeletonUserRow, userCard, userRow } from '../components/userList.js';
 import { PAGE_SIZE, SEARCH_DELAY } from '../config.js';
 import { getUsers } from '../services/users.js';
+import { slideIn } from '../utils/animations.js';
 import { debounce } from '../utils/debounce.js';
 
 const searchInput = document.querySelector('#user-search');
@@ -34,6 +35,8 @@ async function loadUsers() {
   try {
     Object.assign(state, await getUsers(state, currentRequest.signal)); // users, total, pageCount
     render();
+    slideIn(rows.children);
+    slideIn(cards.children);
   } catch (error) {
     if (error.name !== 'AbortError') showError(error.message);
   }

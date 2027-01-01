@@ -311,8 +311,9 @@
     @apply absolute -inset-x-16 -top-24 grid -rotate-6 grid-cols-3 items-start gap-4;
   }
 
+  /* The space at the bottom is as big as the gap, so the endless loop has no jump. */
   .wall-column {
-    @apply grid gap-4;
+    @apply grid gap-4 pb-4;
   }
 
   .wall-column:nth-child(2) {
@@ -654,6 +655,15 @@
     @apply border-line bg-surface text-ink m-auto max-h-[92dvh] w-full overflow-y-auto rounded-3xl border p-0 shadow-2xl backdrop:bg-black/50 backdrop:backdrop-blur-xs;
   }
 
+  .modal::backdrop {
+    animation: fade-in 0.25s ease-out;
+    transition: opacity 0.2s ease-in;
+  }
+
+  .modal.is-closing::backdrop {
+    opacity: 0;
+  }
+
   /* Phones: the dialog sits at the bottom of the screen. */
   @media (width < 40rem) {
     .modal {
@@ -679,6 +689,12 @@
 
   .toast-bad {
     @apply bg-bad-soft text-bad-text;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
   }
 }
 
