@@ -1,6 +1,12 @@
 import { PAGE_SIZE } from '../config.js';
 import { apiRequest } from './api.js';
-import { applyLocalChanges, isAddedHere, rememberAdded, rememberEdited } from './localChanges.js';
+import {
+  applyLocalChanges,
+  isAddedHere,
+  rememberAdded,
+  rememberDeleted,
+  rememberEdited,
+} from './localChanges.js';
 
 // Ask only for the fields we show. The full product is about five times bigger.
 const FIELDS = 'title,description,category,brand,price,stock,rating,thumbnail';
@@ -35,6 +41,13 @@ export async function updateProduct(product, values) {
   const updated = { ...product, ...answer };
   rememberEdited(updated);
   return updated;
+}
+
+export async function deleteProduct(product) {
+  if (!isAddedHere(product.id)) {
+    await apiRequest(`/products/${product.id}`, { method: 'DELETE' });
+  }
+  rememberDeleted(product);
 }
 
 async function fetchPage({ page, search, category, sort }, signal) {

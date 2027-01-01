@@ -37,7 +37,7 @@
   --line-strong: #bfc8b5;
   --ink: #141a12;
   --muted: #5b6556;
-  --tile: #eef1ea;
+  --tile: #e9ede3;
 
   --brand: #c5f04a;
   --on-brand: #141a12;
@@ -116,8 +116,10 @@
 /* ---------- 3. Base ---------- */
 
 @layer base {
+  /* The scrollbar is always there, so the page never jumps sideways. */
   html {
-    scrollbar-gutter: stable;
+    overflow-y: scroll;
+    scrollbar-color: var(--line-strong) transparent;
   }
 
   body {
@@ -171,8 +173,17 @@
     @apply border-line bg-surface hover:border-line-strong hover:bg-subtle border;
   }
 
+  .btn-danger {
+    --on-primary: #ffffff; /* colour of the loading ring */
+    @apply bg-[#c42f2f] text-white hover:bg-[#a82525];
+  }
+
   .icon-btn {
     @apply text-muted hover:bg-subtle hover:text-ink inline-grid size-10 cursor-pointer place-items-center rounded-xl transition duration-200 active:scale-[0.94];
+  }
+
+  .icon-btn-danger {
+    @apply hover:bg-bad-soft hover:text-bad-text;
   }
 
   .card {
@@ -443,7 +454,7 @@
   }
 
   .data-table tbody tr {
-    @apply hover:bg-subtle transition-colors duration-200;
+    @apply hover:bg-subtle/60 transition-colors duration-200;
   }
 
   .data-table tbody tr:last-child td {
@@ -611,7 +622,9 @@
   }
 }
 
-/* The page behind an open dialog should not scroll. */
-html:has(dialog[open]) {
-  overflow: hidden;
+/* Touch screens: the page behind an open dialog should not scroll. */
+@media (hover: none) {
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
 }

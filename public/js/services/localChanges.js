@@ -6,6 +6,7 @@
  */
 let added = []; // new products, newest first
 const edited = new Map(); // id -> changed product
+const deleted = new Map(); // id -> deleted product
 
 // Products we added exist only here. The server would answer 404 for them.
 export const isAddedHere = (id) => added.some((product) => product.id === id);
@@ -22,14 +23,25 @@ export function rememberEdited(product) {
   }
 }
 
+export function rememberDeleted(product) {
+  if (isAddedHere(product.id)) {
+    added = added.filter((item) => item.id !== product.id);
+  } else {
+    deleted.set(product.id, product);
+  }
+}
+
 // New products are shown at the top of page 1, when they match the filters.
 export function applyLocalChanges({ products, total }, filters) {
   const newProducts = added.filter((product) => matchesFilters(product, filters));
-  const fromServer = products.map((product) => edited.get(product.id) ?? product);
+  const deletedHere = [...deleted.values()].filter((product) => matchesFilters(product, filters));
+  const fromServer = products
+    .filter((product) => !deleted.has(product.id))
+    .map((product) => edited.get(product.id) ?? product);
 
   return {
     products: filters.page === 1 ? [...newProducts, ...fromServer] : fromServer,
-    total: total + newProducts.length,
+    total: total + newProducts.length - deletedHere.length,
   };
 }
 

@@ -53,6 +53,9 @@ function actionButtons(product) {
   return `
     <button type="button" class="icon-btn" data-action="edit" aria-label="Edit ${title}" title="Edit">
       ${icon('edit')}
+    </button>
+    <button type="button" class="icon-btn icon-btn-danger" data-action="delete" aria-label="Delete ${title}" title="Delete">
+      ${icon('trash')}
     </button>`;
 }
 
@@ -71,7 +74,7 @@ function stockBadge(stock) {
 }
 
 function rating(value) {
-  if (!value) return '<span class="text-muted text-xs">Not rated</span>';
+  if (!value) return '<span class="text-muted text-xs whitespace-nowrap">Not rated</span>';
   return `<span class="inline-flex items-center gap-1 tabular-nums">${icon('star', 'icon-star')}${value.toFixed(1)}</span>`;
 }
 

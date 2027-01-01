@@ -1,10 +1,11 @@
+import { openConfirm } from '../components/confirmDialog.js';
 import { showMessage } from '../components/message.js';
 import { renderPagination } from '../components/pagination.js';
 import { openProductForm } from '../components/productForm.js';
 import { productCard, productRow, skeletonCard, skeletonRow } from '../components/productList.js';
 import { showToast } from '../components/toast.js';
 import { PAGE_SIZE, SEARCH_DELAY } from '../config.js';
-import { addProduct, getCategories, getProducts, updateProduct } from '../services/products.js';
+import { addProduct, deleteProduct, getCategories, getProducts, updateProduct } from '../services/products.js';
 import { debounce } from '../utils/debounce.js';
 import { formatCategory } from '../utils/format.js';
 import { escapeHtml } from '../utils/html.js';
@@ -111,7 +112,7 @@ function setLayout(layout) {
   }
 }
 
-/* ---------- Add and edit ---------- */
+/* ---------- Add, edit and delete ---------- */
 
 // One listener for all rows and cards (event delegation), so it also works
 // for products that are drawn later.
@@ -122,6 +123,7 @@ function handleProductClick(event) {
   const id = Number(button.closest('[data-id]').dataset.id);
   const product = state.products.find((item) => item.id === id);
   if (button.dataset.action === 'edit') openEditForm(product);
+  if (button.dataset.action === 'delete') askToDelete(product);
 }
 
 function openAddForm() {
@@ -148,6 +150,24 @@ function openEditForm(product) {
   });
 }
 
+function askToDelete(product) {
+  openConfirm({
+    title: 'Delete this product?',
+    text: `“${product.title}” will be removed from the store. You cannot undo this.`,
+    buttonText: 'Delete',
+    onConfirm: async () => {
+      await deleteProduct(product);
+      state.products = state.products.filter((item) => item.id !== product.id);
+      state.total -= 1;
+      showToast(`${product.title} was deleted`);
+
+      const wasLastOnPage = state.products.length === 0 && state.page > 1;
+      if (wasLastOnPage) goToPage(state.page - 1);
+      else render();
+    },
+  });
+}
+
 /* ---------- Drawing ---------- */
 
 // First load: grey boxes. Later: keep the old products but dim them, so the page does not jump.
@@ -167,12 +187,13 @@ function render() {
   list.hidden = isEmpty;
   list.classList.remove('is-refreshing');
   message.replaceChildren();
-  if (isEmpty) return showEmpty();
 
   rows.innerHTML = state.products.map(productRow).join('');
   cards.innerHTML = state.products.map(productCard).join('');
-  count.textContent = `${state.total} ${state.total === 1 ? 'product' : 'products'}`;
+  count.textContent = isEmpty ? '' : `${state.total} ${state.total === 1 ? 'product' : 'products'}`;
   renderPagination(pages, { page: state.page, pageCount: state.pageCount, onChange: goToPage });
+
+  if (isEmpty) showEmpty();
 }
 
 // A short green flash, so you see which product changed.

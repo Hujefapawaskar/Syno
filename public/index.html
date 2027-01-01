@@ -149,15 +149,15 @@
               </table>
             </div>
             <ul id="product-cards" class="product-cards"></ul>
-
-            <div class="mt-4 flex min-h-10 items-center justify-between gap-4">
-              <p id="product-count" class="text-muted" aria-live="polite"></p>
-              <nav id="product-pages" class="pagination" aria-label="Product pages" hidden></nav>
-            </div>
           </div>
 
           <!-- Empty state and error state -->
           <div id="product-message"></div>
+
+          <div class="mt-4 flex min-h-10 items-center justify-between gap-4">
+            <p id="product-count" class="text-muted" aria-live="polite"></p>
+            <nav id="product-pages" class="pagination" aria-label="Product pages" hidden></nav>
+          </div>
         </section>
 
         <!-- ==================== Users ==================== -->
@@ -270,6 +270,29 @@
           <button id="product-save" type="submit" class="btn btn-primary">Add product</button>
         </div>
       </form>
+    </dialog>
+
+    <!-- ==================== Question before deleting ==================== -->
+    <dialog
+      id="confirm-dialog"
+      class="modal max-w-sm"
+      closedby="any"
+      aria-labelledby="confirm-title"
+      aria-describedby="confirm-text"
+    >
+      <div class="p-5 sm:p-6">
+        <span class="bg-bad-soft text-bad-text grid size-12 place-items-center rounded-2xl">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trash"></use></svg>
+        </span>
+        <h2 id="confirm-title" class="mt-4 text-lg font-semibold tracking-tight"></h2>
+        <p id="confirm-text" class="text-muted mt-1.5"></p>
+        <p id="confirm-error" class="alert alert-bad mt-4" role="alert" hidden></p>
+
+        <div class="mt-6 grid grid-cols-2 gap-2">
+          <button type="button" class="btn btn-secondary" data-close autofocus>Cancel</button>
+          <button id="confirm-button" type="button" class="btn btn-danger"></button>
+        </div>
+      </div>
     </dialog>
 
     <!-- Short messages such as "Product saved" -->
