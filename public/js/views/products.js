@@ -260,6 +260,8 @@ function showEmpty() {
 function showError(text) {
   state.products = [];
   list.hidden = true;
+  count.textContent = '';
+  pages.hidden = true;
   showMessage(message, {
     iconName: 'alert',
     title: 'Could not load the products',

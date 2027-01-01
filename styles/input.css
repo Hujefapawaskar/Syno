@@ -1,11 +1,17 @@
 /* ==========================================================================
    Team Store styles
 
-   1. Tailwind setup
-   2. Theme colours (light and dark)
-   3. Base
-   4. Reusable classes: icons, buttons, inputs, cards, badges
-   5. Loaders
+    1. Tailwind setup
+    2. Theme colours (light and dark)
+    3. Base
+    4. Reusable classes: icons, buttons, cards, inputs
+    5. Loaders
+    6. Login page
+    7. Dashboard layout: sidebar, menu, messages
+    8. Products and users: numbers, table, cards, badges
+    9. Dialogs and toasts
+   10. Theme switch
+   11. Page not found
 
    Edit this file, not public/css/output.css. "npm run dev" rebuilds that one.
    ========================================================================== */
@@ -259,10 +265,6 @@
   .alert-bad {
     @apply bg-bad-soft text-bad-text;
   }
-
-  .alert-warn {
-    @apply bg-warn-soft text-warn-text;
-  }
 }
 
 /* ---------- 5. Loaders ---------- */
@@ -415,7 +417,7 @@
 
   /* "Nothing here" and "something failed" boxes. */
   .message {
-    @apply mx-auto flex max-w-sm flex-col items-center px-6 py-16 text-center;
+    @apply text-ink mx-auto flex max-w-sm flex-col items-center px-6 py-16 text-center text-balance;
   }
 
   .message-icon {
@@ -531,7 +533,7 @@
   }
 
   .product-card {
-    @apply hover:border-line-strong relative p-2 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5;
+    @apply hover:border-line-strong relative flex h-full flex-col p-2 transition-[translate,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/5;
   }
 
   /* The pictures have no background, so they get a soft tile behind them. */

@@ -95,6 +95,8 @@ function render() {
 function showError(text) {
   state.users = [];
   list.hidden = true;
+  count.textContent = '';
+  pages.hidden = true;
   showMessage(message, {
     iconName: 'alert',
     title: 'Could not load the users',
