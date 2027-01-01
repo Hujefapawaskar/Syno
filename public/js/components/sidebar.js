@@ -38,7 +38,7 @@ export function setupSidebar(user) {
 function accessRow([action, label]) {
   return can(action)
     ? `<li class="flex items-center gap-2.5">${icon('check', 'text-good-text')}${label}</li>`
-    : `<li class="text-muted flex items-center gap-2.5">${icon('lock')}${label}<span class="sr-only">(not allowed)</span></li>`;
+    : `<li class="text-muted flex items-center gap-2.5">${icon('lock', 'mx-0.5 size-4')}${label}<span class="sr-only">(not allowed)</span></li>`;
 }
 
 // Highlights the link of the open screen.
