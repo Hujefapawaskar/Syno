@@ -82,8 +82,48 @@
           <h1 id="products-title" class="text-2xl font-semibold tracking-tight">Products</h1>
           <p class="text-muted mt-1">Everything in the team store.</p>
 
+          <!-- Search, filter and sort -->
+          <form id="product-filters" class="mt-6 grid grid-cols-2 gap-2 md:flex" role="search">
+            <div class="search-box col-span-2 md:flex-1">
+              <label for="search" class="sr-only">Search products</label>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#search"></use></svg>
+              <input id="search" name="search" type="search" class="input" placeholder="Search products" autocomplete="off" />
+            </div>
+
+            <div class="select">
+              <label for="category" class="sr-only">Category</label>
+              <select id="category" name="category" class="input">
+                <option value="">All categories</option>
+              </select>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-down"></use></svg>
+            </div>
+
+            <!-- The value is "field-order", as the API expects it -->
+            <div class="select">
+              <label for="sort" class="sr-only">Sort by</label>
+              <select id="sort" name="sort" class="input">
+                <option value="">Default order</option>
+                <option value="title-asc">Name, A to Z</option>
+                <option value="price-asc">Price, low to high</option>
+                <option value="price-desc">Price, high to low</option>
+                <option value="rating-desc">Best rated</option>
+                <option value="stock-asc">Lowest stock</option>
+              </select>
+              <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-down"></use></svg>
+            </div>
+
+            <div id="layout-buttons" class="switch hidden md:flex" role="group" aria-label="Layout">
+              <button type="button" value="table" aria-label="Table" title="Table">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#table"></use></svg>
+              </button>
+              <button type="button" value="grid" aria-label="Grid" title="Grid">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#grid"></use></svg>
+              </button>
+            </div>
+          </form>
+
           <!-- Table on tablet and desktop, cards on phones -->
-          <div id="product-list" class="mt-6" data-layout="table">
+          <div id="product-list" class="mt-4" data-layout="table">
             <div class="product-table card overflow-hidden">
               <table class="data-table">
                 <caption class="sr-only">Products</caption>

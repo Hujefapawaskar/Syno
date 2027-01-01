@@ -195,6 +195,41 @@
     @apply border-bad;
   }
 
+  /* Search field with an icon inside. */
+  .search-box {
+    @apply relative;
+  }
+
+  .search-box .icon {
+    @apply text-muted pointer-events-none absolute top-3 left-3.5;
+  }
+
+  .search-box .input {
+    @apply pl-11;
+  }
+
+  /* Normal <select>, only with our own arrow. */
+  .select {
+    @apply relative;
+  }
+
+  .select .input {
+    @apply cursor-pointer appearance-none pr-10 text-ellipsis;
+  }
+
+  .select .icon {
+    @apply text-muted pointer-events-none absolute top-3 right-3;
+  }
+
+  /* Two or more icon buttons where one is active. */
+  .switch {
+    @apply border-line bg-surface gap-1 rounded-xl border p-1;
+  }
+
+  .switch button {
+    @apply text-muted hover:text-ink aria-pressed:bg-subtle aria-pressed:text-ink grid w-9 cursor-pointer place-items-center rounded-lg transition-colors duration-200;
+  }
+
   .field-error {
     @apply text-bad-text mt-1.5 text-xs empty:hidden;
   }
@@ -426,6 +461,11 @@
     [data-layout="table"] .product-cards {
       @apply hidden;
     }
+  }
+
+  /* A new page or search is loading: the old products stay, but dimmed. */
+  .is-refreshing {
+    @apply pointer-events-none opacity-50 transition-opacity duration-200;
   }
 
   .product-card {

@@ -10,3 +10,6 @@ export const PAGE_SIZE = 12;
 
 // Fewer items than this counts as "low stock".
 export const LOW_STOCK_LIMIT = 10;
+
+// How long we wait after the last key press before searching (milliseconds).
+export const SEARCH_DELAY = 400;
