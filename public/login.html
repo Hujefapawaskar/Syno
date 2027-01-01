@@ -8,6 +8,7 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/output.css" />
+    <script src="js/themeInit.js"></script>
     <script type="module" src="js/pages/login.js"></script>
   </head>
 
@@ -18,6 +19,10 @@
           <img src="assets/favicon.svg" alt="" width="32" height="32" />
           Team Store
         </span>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Dark mode" title="Dark mode">
+          <svg class="icon dark:hidden" aria-hidden="true"><use href="assets/icons.svg#moon"></use></svg>
+          <svg class="icon hidden dark:block" aria-hidden="true"><use href="assets/icons.svg#sun"></use></svg>
+        </button>
       </header>
 
       <main class="m-auto w-full max-w-sm py-10">

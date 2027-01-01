@@ -1,3 +1,4 @@
+import { setupThemeToggle } from '../components/themeToggle.js';
 import { login } from '../services/auth.js';
 import { getAccessToken } from '../services/session.js';
 import { recheckWhileTyping, setLoading, validateForm } from '../utils/forms.js';
@@ -15,6 +16,7 @@ if (new URLSearchParams(location.search).has('expired')) {
   showMessage('Your session has ended. Please log in again.');
 }
 
+setupThemeToggle();
 recheckWhileTyping(form);
 
 form.addEventListener('submit', async (event) => {

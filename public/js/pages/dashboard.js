@@ -1,5 +1,6 @@
 import { showMessage } from '../components/message.js';
 import { setActiveLink, setupSidebar } from '../components/sidebar.js';
+import { setupThemeToggle } from '../components/themeToggle.js';
 import { loadProfile } from '../services/auth.js';
 import { getAccessToken, logout } from '../services/session.js';
 import { can, removeForbiddenElements } from '../utils/permissions.js';
@@ -36,6 +37,7 @@ async function start() {
 
   removeForbiddenElements();
   setupSidebar(user);
+  setupThemeToggle();
   openView();
   window.addEventListener('hashchange', openView);
   loader.classList.add('is-done');

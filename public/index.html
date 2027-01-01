@@ -8,6 +8,7 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/output.css" />
+    <script src="js/themeInit.js"></script>
     <script type="module" src="js/pages/dashboard.js"></script>
   </head>
 
@@ -25,6 +26,10 @@
           <img src="assets/favicon.svg" alt="" width="32" height="32" />
           Team Store
         </a>
+        <button type="button" class="icon-btn hidden lg:inline-grid" data-theme-toggle aria-label="Dark mode" title="Dark mode">
+          <svg class="icon dark:hidden" aria-hidden="true"><use href="assets/icons.svg#moon"></use></svg>
+          <svg class="icon hidden dark:block" aria-hidden="true"><use href="assets/icons.svg#sun"></use></svg>
+        </button>
         <button id="close-menu" type="button" class="icon-btn lg:hidden" aria-label="Close menu">
           <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"></use></svg>
         </button>
@@ -80,6 +85,10 @@
           <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"></use></svg>
         </button>
         <span class="logo">Team Store</span>
+        <button type="button" class="icon-btn ml-auto" data-theme-toggle aria-label="Dark mode" title="Dark mode">
+          <svg class="icon dark:hidden" aria-hidden="true"><use href="assets/icons.svg#moon"></use></svg>
+          <svg class="icon hidden dark:block" aria-hidden="true"><use href="assets/icons.svg#sun"></use></svg>
+        </button>
       </header>
 
       <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:p-8">

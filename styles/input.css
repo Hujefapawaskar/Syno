@@ -688,3 +688,25 @@
     overflow: hidden;
   }
 }
+
+/* ---------- 10. Theme switch ---------- */
+
+/* The new theme grows as a circle from the button that was clicked. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: none;
+  }
+
+  ::view-transition-new(root) {
+    animation: theme-circle 0.5s ease-in-out;
+  }
+}
+
+@keyframes theme-circle {
+  from {
+    clip-path: circle(0 at var(--circle-x) var(--circle-y));
+  }
+  to {
+    clip-path: circle(150vmax at var(--circle-x) var(--circle-y));
+  }
+}
