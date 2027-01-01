@@ -89,3 +89,16 @@ export function moveProductWall() {
     gsap.fromTo(column, { yPercent: from }, { yPercent: to, duration: 45, ease: 'none', repeat: -1 });
   });
 }
+
+// 404 page: the paper comes out in small steps, like a real receipt printer,
+// and swings a little at the end.
+export function printReceipt(receipt) {
+  if (noMotion) return;
+
+  gsap.killTweensOf(receipt); // "Print again" during a print: start from the beginning
+  gsap
+    .timeline()
+    .fromTo(receipt, { yPercent: -101, rotation: 0 }, { yPercent: 0, duration: 2.2, ease: 'steps(18)' })
+    .to(receipt, { rotation: -3, duration: 0.15 })
+    .to(receipt, { rotation: 0, duration: 1.4, ease: 'elastic.out(1, 0.3)' });
+}
