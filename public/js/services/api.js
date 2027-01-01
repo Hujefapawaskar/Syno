@@ -14,7 +14,7 @@ export async function apiRequest(path, options) {
   const usedToken = getAccessToken(); // empty on the login page
   let { response, data } = await send(path, options);
 
-  if (usedToken && isTokenRejected(response, data)) {
+  if (usedToken && isTokenRejected(response, path)) {
     // If another request already got a new token, we only need to try again.
     if (getAccessToken() === usedToken) await refreshTokens();
     ({ response, data } = await send(path, options)); // same request, new token
@@ -55,9 +55,9 @@ async function readJson(response) {
 }
 
 // 401 means the token is missing or expired.
-// DummyJSON answers 500 "invalid signature" or "invalid token" when it is damaged.
-function isTokenRejected(response, data) {
-  return response.status === 401 || /^invalid (signature|token)/i.test(data.message);
+// DummyJSON has one exception: /auth/me answers 500 when the token is damaged.
+function isTokenRejected(response, path) {
+  return response.status === 401 || (response.status === 500 && path === '/auth/me');
 }
 
 // Several requests can fail at the same moment. They all wait for this one
