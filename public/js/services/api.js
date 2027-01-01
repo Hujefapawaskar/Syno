@@ -11,11 +11,12 @@ import { getAccessToken, getRefreshToken, logout, saveTokens } from './session.j
  *   await apiRequest('/products/1', { method: 'PUT', body: { price: 20 } });
  */
 export async function apiRequest(path, options) {
+  const usedToken = getAccessToken(); // empty on the login page
   let { response, data } = await send(path, options);
 
-  // No token yet means we are at the login page, so there is nothing to refresh.
-  if (getAccessToken() && isTokenRejected(response, data)) {
-    await refreshTokens();
+  if (usedToken && isTokenRejected(response, data)) {
+    // If another request already got a new token, we only need to try again.
+    if (getAccessToken() === usedToken) await refreshTokens();
     ({ response, data } = await send(path, options)); // same request, new token
   }
 
