@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "concurrently -k -n css,web \"npm:dev:css\" \"npm:dev:web\"",
     "dev:css": "tailwindcss -i styles/input.css -o public/css/output.css --watch",
-    "dev:web": "browser-sync start --server public --files public --no-ui --no-notify",
+    "dev:web": "browser-sync start --config bs-config.js",
     "build": "tailwindcss -i styles/input.css -o public/css/output.css --minify"
   },
   "devDependencies": {
