@@ -13,7 +13,8 @@ import { getAccessToken, getRefreshToken, logout, saveTokens } from './session.j
 export async function apiRequest(path, options) {
   let { response, data } = await send(path, options);
 
-  if (isTokenRejected(response, data)) {
+  // No token yet means we are at the login page, so there is nothing to refresh.
+  if (getAccessToken() && isTokenRejected(response, data)) {
     await refreshTokens();
     ({ response, data } = await send(path, options)); // same request, new token
   }
@@ -36,11 +37,19 @@ async function send(path, { method = 'GET', body, signal } = {}) {
       signal,
       body: body && JSON.stringify(body),
     });
-    const data = await response.json().catch(() => ({})); // the answer may have no JSON
-    return { response, data };
+    return { response, data: await readJson(response) };
   } catch (error) {
     if (error.name === 'AbortError') throw error; // we cancelled it ourselves
     throw new Error('Cannot reach the server. Check your internet connection.');
+  }
+}
+
+async function readJson(response) {
+  try {
+    return await response.json();
+  } catch (error) {
+    if (error.name === 'SyntaxError') return {}; // no JSON, for example an error page
+    throw error; // cancelled, or the connection broke while loading
   }
 }
 
