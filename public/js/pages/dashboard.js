@@ -4,6 +4,7 @@ import { loadProfile } from '../services/auth.js';
 import { getAccessToken, logout } from '../services/session.js';
 import { can, removeForbiddenElements } from '../utils/permissions.js';
 import { openProducts } from '../views/products.js';
+import { openUsers } from '../views/users.js';
 
 const loader = document.querySelector('#page-loader');
 
@@ -11,7 +12,7 @@ const loader = document.querySelector('#page-loader');
 // index.html#products or index.html#users.
 const views = {
   products: { title: 'Products', permission: 'product:view', open: openProducts },
-  users: { title: 'Users', permission: 'user:view', open: () => {} },
+  users: { title: 'Users', permission: 'user:view', open: openUsers },
 };
 
 start();

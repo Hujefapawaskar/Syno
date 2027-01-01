@@ -559,6 +559,18 @@
     @apply bg-bad-soft text-bad-text before:bg-bad;
   }
 
+  .role {
+    @apply border-line text-muted inline-block rounded-full border px-2.5 py-1 text-xs font-medium capitalize;
+  }
+
+  .role-moderator {
+    @apply border-line-strong text-ink;
+  }
+
+  .role-admin {
+    @apply border-brand bg-brand text-on-brand;
+  }
+
   .icon-star {
     @apply size-4 fill-[#fbb315] stroke-[#fbb315];
   }

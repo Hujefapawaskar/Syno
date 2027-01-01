@@ -169,7 +169,39 @@
         <!-- ==================== Users ==================== -->
         <section id="users-view" aria-labelledby="users-title" hidden>
           <h1 id="users-title" class="text-2xl font-semibold tracking-tight">Users</h1>
-          <p class="text-muted mt-1">Everyone with an account.</p>
+          <p class="text-muted mt-1">Everyone with an account. Only admins see this page.</p>
+
+          <div class="search-box mt-6">
+            <label for="user-search" class="sr-only">Search users</label>
+            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#search"></use></svg>
+            <input id="user-search" type="search" class="input" placeholder="Search by name or email" autocomplete="off" />
+          </div>
+
+          <div id="user-list" class="mt-4">
+            <div class="card hidden overflow-hidden md:block">
+              <table class="data-table">
+                <caption class="sr-only">Users</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">User</th>
+                    <th scope="col" class="w-32">Role</th>
+                    <th scope="col" class="hidden w-64 xl:table-cell">Job title</th>
+                    <th scope="col" class="w-48">Phone</th>
+                  </tr>
+                </thead>
+                <tbody id="user-rows"></tbody>
+              </table>
+            </div>
+            <ul id="user-cards" class="grid gap-2 md:hidden"></ul>
+          </div>
+
+          <!-- Empty state and error state -->
+          <div id="user-message"></div>
+
+          <div class="mt-4 flex min-h-10 items-center justify-between gap-4">
+            <p id="user-count" class="text-muted" aria-live="polite"></p>
+            <nav id="user-pages" class="pagination" aria-label="User pages" hidden></nav>
+          </div>
         </section>
       </main>
     </div>
