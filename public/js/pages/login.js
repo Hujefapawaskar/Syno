@@ -4,14 +4,16 @@ import { getAccessToken } from '../services/session.js';
 import { moveProductWall, shake, slideIn } from '../utils/animations.js';
 import { recheckWhileTyping, setLoading, validateForm } from '../utils/forms.js';
 
+const main = document.querySelector('main');
 const form = document.querySelector('#login-form');
 const loginButton = document.querySelector('#login-button');
 const message = document.querySelector('#login-message');
 const togglePassword = document.querySelector('#toggle-password');
 const demoAccounts = document.querySelector('#demo-accounts');
 
-// Already logged in: go straight to the dashboard.
+// Already logged in: go straight to the dashboard. If not, show the form.
 if (getAccessToken()) location.replace('index.html');
+else main.classList.remove('invisible');
 
 if (new URLSearchParams(location.search).has('expired')) {
   showMessage('Your session has ended. Please log in again.');
@@ -19,7 +21,7 @@ if (new URLSearchParams(location.search).has('expired')) {
 
 setupThemeToggle();
 recheckWhileTyping(form);
-slideIn('main > *');
+slideIn(main.children);
 moveProductWall();
 
 form.addEventListener('submit', async (event) => {
