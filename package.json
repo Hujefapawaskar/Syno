@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "Product management dashboard built with HTML, Tailwind CSS and vanilla JavaScript.",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "concurrently -k -n css,web \"npm:dev:css\" \"npm:dev:web\"",
     "dev:css": "tailwindcss -i styles/input.css -o public/css/output.css --watch",
