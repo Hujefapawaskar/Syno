@@ -2,6 +2,8 @@
 
 A product dashboard for a team. You log in, search and filter products, and add, edit or delete them. What you can do depends on your role.
 
+**Live demo:** https://syno-team-store.vercel.app
+
 This is my solution for Task 2 (front end). The data comes from the [DummyJSON](https://dummyjson.com) API.
 
 **Built with:** HTML, CSS, Tailwind CSS 4 and vanilla JavaScript (ES modules). GSAP does the animations. There is no framework and no bundler.
@@ -147,7 +149,7 @@ vercel.json             settings for the deployment
 
 ## Deployment
 
-The project is ready for Vercel. Import the repository and press Deploy, there is nothing to fill in. `vercel.json` sets the build command, the output folder, clean addresses such as `/login`, and the security headers. Vercel shows `404.html` for unknown addresses by itself.
+The site runs on Vercel and updates with every push to `main`. To deploy your own copy, import the repository there and press Deploy, there is nothing to fill in. `vercel.json` sets the build command, the output folder, clean addresses such as `/login`, and the security headers. Vercel shows `404.html` for unknown addresses by itself.
 
 ## Credits
 
